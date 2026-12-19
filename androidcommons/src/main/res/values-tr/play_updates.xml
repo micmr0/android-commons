@@ -1,0 +1,8 @@
+<resources>
+    <string name="play_update_available">Yeni sürüm mevcut</string>
+    <string name="play_update_action">Güncelle</string>
+    <string name="play_update_ready">Güncelleme hazır</string>
+    <string name="play_update_restart">Yeniden başlat</string>
+    <string name="play_update_later">24 saat sonra hatırlat</string>
+    <string name="play_update_failed">Güncelleme başarısız</string>
+</resources>

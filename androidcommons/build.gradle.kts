@@ -8,7 +8,11 @@ plugins {
 
 android {
     namespace = "com.micmr0.androidcommons"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         minSdk = 29
@@ -51,11 +55,15 @@ afterEvaluate {
 }
 
 dependencies {
+    implementation("com.google.android.play:app-update:2.1.0")
+    implementation("androidx.activity:activity-compose:1.13.1")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
     api(libs.androidx.core.ktx)
     api(libs.material)
 
     //androidx.compose
     implementation(platform(libs.androidx.compose.bom))
+    implementation("androidx.compose.material:material-icons-core:1.7.8")
     api(libs.androidx.compose.ui)
     api(libs.androidx.compose.ui.graphics)
     api(libs.androidx.compose.ui.tooling.preview)

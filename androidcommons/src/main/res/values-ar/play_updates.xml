@@ -1,0 +1,8 @@
+<resources>
+    <string name="play_update_available">يتوفر إصدار جديد</string>
+    <string name="play_update_action">تحديث</string>
+    <string name="play_update_ready">التحديث جاهز</string>
+    <string name="play_update_restart">إعادة التشغيل</string>
+    <string name="play_update_later">ذكرني بعد 24 ساعة</string>
+    <string name="play_update_failed">تعذر التحديث</string>
+</resources>

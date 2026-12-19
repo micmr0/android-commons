@@ -27,7 +27,7 @@ import com.micmr0.androidcommons.R
 @Composable
 fun SettingsScreen(
     generalSection: @Composable () -> Unit,
-    onWebPageClick: () -> Unit,
+    onWebPageClick: (() -> Unit)?,
     onPrivacyPolicyClick: () -> Unit,
     onShareAppClick: () -> Unit,
     onMoreAppsClick: () -> Unit,
@@ -61,7 +61,7 @@ fun SettingsScreen(
             )
         }
         item {
-            SettingsItem(stringResource(R.string.settings_web_page)) {
+            if (onWebPageClick != null) SettingsItem(stringResource(R.string.settings_web_page)) {
                 onWebPageClick()
             }
             SettingsItem(stringResource(R.string.settings_privacy_policy)) {

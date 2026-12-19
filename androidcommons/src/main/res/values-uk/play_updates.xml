@@ -1,0 +1,8 @@
+<resources>
+    <string name="play_update_available">Доступна нова версія</string>
+    <string name="play_update_action">Оновити</string>
+    <string name="play_update_ready">Оновлення готове</string>
+    <string name="play_update_restart">Перезапустити</string>
+    <string name="play_update_later">Нагадати через 24 години</string>
+    <string name="play_update_failed">Не вдалося оновити</string>
+</resources>

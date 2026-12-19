@@ -1,0 +1,8 @@
+<resources>
+    <string name="play_update_available">新しいバージョンがあります</string>
+    <string name="play_update_action">更新</string>
+    <string name="play_update_ready">更新の準備ができました</string>
+    <string name="play_update_restart">再起動</string>
+    <string name="play_update_later">24時間後に通知</string>
+    <string name="play_update_failed">更新に失敗しました</string>
+</resources>

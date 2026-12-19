@@ -1,0 +1,8 @@
+<resources>
+    <string name="play_update_available">有新版本可用</string>
+    <string name="play_update_action">更新</string>
+    <string name="play_update_ready">更新已就绪</string>
+    <string name="play_update_restart">重启</string>
+    <string name="play_update_later">24小时后提醒</string>
+    <string name="play_update_failed">更新失败</string>
+</resources>

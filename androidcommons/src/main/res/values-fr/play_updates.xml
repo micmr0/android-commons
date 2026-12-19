@@ -1,0 +1,8 @@
+<resources>
+    <string name="play_update_available">Nouvelle version disponible</string>
+    <string name="play_update_action">Mettre à jour</string>
+    <string name="play_update_ready">Mise à jour prête</string>
+    <string name="play_update_restart">Redémarrer</string>
+    <string name="play_update_later">Rappeler dans 24 heures</string>
+    <string name="play_update_failed">Échec de la mise à jour</string>
+</resources>

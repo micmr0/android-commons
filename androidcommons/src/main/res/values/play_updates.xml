@@ -1,0 +1,8 @@
+<resources>
+    <string name="play_update_available">A new version is available</string>
+    <string name="play_update_action">Update</string>
+    <string name="play_update_ready">Update ready</string>
+    <string name="play_update_restart">Restart</string>
+    <string name="play_update_later">Remind me in 24 hours</string>
+    <string name="play_update_failed">Update failed. Try again.</string>
+</resources>

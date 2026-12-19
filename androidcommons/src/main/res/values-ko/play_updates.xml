@@ -1,0 +1,8 @@
+<resources>
+    <string name="play_update_available">새 버전이 있습니다</string>
+    <string name="play_update_action">업데이트</string>
+    <string name="play_update_ready">업데이트 준비 완료</string>
+    <string name="play_update_restart">다시 시작</string>
+    <string name="play_update_later">24시간 후 알림</string>
+    <string name="play_update_failed">업데이트 실패</string>
+</resources>

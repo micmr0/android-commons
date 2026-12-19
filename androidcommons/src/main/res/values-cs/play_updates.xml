@@ -1,0 +1,8 @@
+<resources>
+    <string name="play_update_available">Nová verze k dispozici</string>
+    <string name="play_update_action">Aktualizovat</string>
+    <string name="play_update_ready">Aktualizace připravena</string>
+    <string name="play_update_restart">Restartovat</string>
+    <string name="play_update_later">Připomenout za 24 hodin</string>
+    <string name="play_update_failed">Aktualizace selhala</string>
+</resources>

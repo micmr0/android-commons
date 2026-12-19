@@ -34,6 +34,17 @@ import kotlin.jvm.java
 @Composable
 fun NativeAdViewComposable(
     nativeAd: NativeAd,
+    isSystemDarkTheme: Boolean,
+    modifier: Modifier = Modifier
+) = NativeAdViewComposable(
+    nativeAd,
+    if (isSystemDarkTheme) android.graphics.Color.WHITE else android.graphics.Color.BLACK,
+    modifier
+)
+
+@Composable
+fun NativeAdViewComposable(
+    nativeAd: NativeAd,
     contentColor: Int,
     modifier: Modifier = Modifier
 ) {

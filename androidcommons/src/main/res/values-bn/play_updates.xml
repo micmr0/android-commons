@@ -1,0 +1,8 @@
+<resources>
+    <string name="play_update_available">নতুন সংস্করণ উপলব্ধ</string>
+    <string name="play_update_action">আপডেট</string>
+    <string name="play_update_ready">আপডেট প্রস্তুত</string>
+    <string name="play_update_restart">রিস্টার্ট</string>
+    <string name="play_update_later">২৪ ঘণ্টা পরে মনে করান</string>
+    <string name="play_update_failed">আপডেট ব্যর্থ</string>
+</resources>
