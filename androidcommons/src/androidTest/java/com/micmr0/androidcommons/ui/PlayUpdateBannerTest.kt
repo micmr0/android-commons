@@ -42,12 +42,34 @@ class PlayUpdateBannerTest {
         compose.runOnIdle {
             assertTrue(fake.isConfirmationDialogVisible)
             fake.userAcceptsUpdate()
-            fake.downloadStarts()
         }
+        compose.onNodeWithText(context.getString(R.string.play_update_downloading)).assertIsDisplayed()
+        compose.onNodeWithText(action).assertDoesNotExist()
+        compose.runOnIdle { fake.downloadStarts() }
         compose.onNodeWithText(context.getString(R.string.play_update_downloading)).assertIsDisplayed()
         compose.onNodeWithText(action).assertDoesNotExist()
         compose.runOnIdle { fake.downloadCompletes() }
         compose.onNodeWithText(context.getString(R.string.play_update_restart)).performClick()
         compose.runOnIdle { assertTrue(fake.isInstallSplashScreenVisible) }
+    }
+
+    @Test fun canceledUpdateRestoresAction() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val fake = FakeAppUpdateManager(context)
+        context.getSharedPreferences("play_updates", 0).edit().clear().commit()
+        val action = context.getString(R.string.play_update_action)
+        var generation by mutableIntStateOf(0)
+        compose.setContent { key(generation) { UpdateBanner(fake) } }
+        compose.runOnIdle {
+            fake.setUpdateAvailable(1000000)
+            generation++
+        }
+        compose.onNodeWithText(action).performClick()
+        compose.runOnIdle {
+            assertTrue(fake.isConfirmationDialogVisible)
+            fake.userRejectsUpdate()
+        }
+        compose.onNodeWithText(action).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.play_update_downloading)).assertDoesNotExist()
     }
 }

@@ -20,6 +20,15 @@ import com.google.android.play.core.install.model.*
 import com.micmr0.androidcommons.R
 import kotlinx.coroutines.delay
 
+/**
+ * Flexible Google Play in-app update banner.
+ *
+ * After the Play confirmation flow returns [Activity.RESULT_OK], the banner
+ * switches immediately to a downloading/in-progress state so Update cannot be
+ * tapped again while waiting for the first PENDING/DOWNLOADING callback.
+ * A non-OK result ([Activity.RESULT_CANCELED] or failure) restores the
+ * clickable Update action. [InstallStatus.DOWNLOADED] keeps the Restart action.
+ */
 @Composable
 fun PlayUpdateBanner(modifier: Modifier = Modifier) {
     val context = LocalContext.current.applicationContext
@@ -51,13 +60,8 @@ internal fun UpdateBanner(
         revision++
     }
 
-    var launchedVersion by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(0) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
-        if (it.resultCode == Activity.RESULT_CANCELED) {
-            busy = false
-            downloading = false
-            postpone(launchedVersion)
-        } else if (it.resultCode == Activity.RESULT_OK) {
+        if (it.resultCode == Activity.RESULT_OK) {
             busy = true
             downloading = true
             error = false
@@ -65,7 +69,7 @@ internal fun UpdateBanner(
         } else {
             busy = false
             downloading = false
-            error = true
+            error = it.resultCode != Activity.RESULT_CANCELED
             revision++
         }
     }
@@ -146,7 +150,6 @@ internal fun UpdateBanner(
                     if (ready) {
                         manager.completeUpdate().addOnFailureListener { failed() }
                     } else {
-                        launchedVersion = version
                         val options = AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build()
                         if (!manager.startUpdateFlowForResult(update, launcher, options)) failed()
                     }
