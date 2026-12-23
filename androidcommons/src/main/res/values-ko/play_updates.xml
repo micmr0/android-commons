@@ -5,4 +5,5 @@
     <string name="play_update_restart">다시 시작</string>
     <string name="play_update_later">24시간 후 알림</string>
     <string name="play_update_failed">업데이트 실패</string>
+    <string name="play_update_downloading">업데이트 다운로드 중…</string>
 </resources>

@@ -43,8 +43,10 @@ class PlayUpdateBannerTest {
             assertTrue(fake.isConfirmationDialogVisible)
             fake.userAcceptsUpdate()
             fake.downloadStarts()
-            fake.downloadCompletes()
         }
+        compose.onNodeWithText(context.getString(R.string.play_update_downloading)).assertIsDisplayed()
+        compose.onNodeWithText(action).assertDoesNotExist()
+        compose.runOnIdle { fake.downloadCompletes() }
         compose.onNodeWithText(context.getString(R.string.play_update_restart)).performClick()
         compose.runOnIdle { assertTrue(fake.isInstallSplashScreenVisible) }
     }

@@ -5,4 +5,5 @@
     <string name="play_update_restart">Перезапустити</string>
     <string name="play_update_later">Нагадати через 24 години</string>
     <string name="play_update_failed">Не вдалося оновити</string>
+    <string name="play_update_downloading">Завантаження оновлення…</string>
 </resources>

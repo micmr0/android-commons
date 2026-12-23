@@ -5,4 +5,5 @@
     <string name="play_update_restart">रीस्टार्ट करें</string>
     <string name="play_update_later">24 घंटे बाद याद दिलाएँ</string>
     <string name="play_update_failed">अपडेट विफल</string>
+    <string name="play_update_downloading">अपडेट डाउनलोड हो रहा है…</string>
 </resources>

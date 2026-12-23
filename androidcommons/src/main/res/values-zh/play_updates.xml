@@ -5,4 +5,5 @@
     <string name="play_update_restart">重启</string>
     <string name="play_update_later">24小时后提醒</string>
     <string name="play_update_failed">更新失败</string>
+    <string name="play_update_downloading">正在下载更新…</string>
 </resources>

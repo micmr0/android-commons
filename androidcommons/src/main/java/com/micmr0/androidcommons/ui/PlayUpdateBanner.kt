@@ -29,6 +29,9 @@ fun PlayUpdateBanner(modifier: Modifier = Modifier) {
 
 private const val DAY = 86_400_000L
 
+private fun Int.isUpdateInProgress() =
+    this == InstallStatus.PENDING || this == InstallStatus.DOWNLOADING || this == InstallStatus.INSTALLING
+
 @Composable
 internal fun UpdateBanner(
     manager: AppUpdateManager,
@@ -39,6 +42,7 @@ internal fun UpdateBanner(
     val prefs = remember(context) { context.getSharedPreferences("play_updates", 0) }
     var info by remember { mutableStateOf<AppUpdateInfo?>(null) }
     var busy by remember { mutableStateOf(false) }
+    var downloading by remember { mutableStateOf(false) }
     var revision by remember { mutableIntStateOf(0) }
     var error by remember { mutableStateOf(false) }
 
@@ -49,10 +53,19 @@ internal fun UpdateBanner(
 
     var launchedVersion by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(0) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
-        busy = false
-        if (it.resultCode == Activity.RESULT_CANCELED) postpone(launchedVersion)
-        else {
-            error = it.resultCode != Activity.RESULT_OK
+        if (it.resultCode == Activity.RESULT_CANCELED) {
+            busy = false
+            downloading = false
+            postpone(launchedVersion)
+        } else if (it.resultCode == Activity.RESULT_OK) {
+            busy = true
+            downloading = true
+            error = false
+            revision++
+        } else {
+            busy = false
+            downloading = false
+            error = true
             revision++
         }
     }
@@ -61,8 +74,14 @@ internal fun UpdateBanner(
         var active = true
         val listener = InstallStateUpdatedListener { state ->
             when (state.installStatus()) {
+                InstallStatus.PENDING, InstallStatus.DOWNLOADING, InstallStatus.INSTALLING -> {
+                    busy = true
+                    downloading = true
+                    error = false
+                }
                 InstallStatus.DOWNLOADED, InstallStatus.INSTALLED, InstallStatus.CANCELED, InstallStatus.FAILED -> {
                     busy = false
+                    downloading = false
                     error = state.installStatus() == InstallStatus.FAILED
                     revision++
                 }
@@ -70,7 +89,14 @@ internal fun UpdateBanner(
         }
         manager.registerListener(listener)
         manager.appUpdateInfo.addOnCompleteListener { result ->
-            if (active) info = if (result.isSuccessful) result.result else null
+            if (!active) return@addOnCompleteListener
+            val update = if (result.isSuccessful) result.result else null
+            info = update
+            if (update?.installStatus()?.isUpdateInProgress() == true) {
+                busy = true
+                downloading = true
+                error = false
+            }
         }
         onPauseOrDispose {
             active = false
@@ -80,13 +106,14 @@ internal fun UpdateBanner(
     }
 
     val update = info ?: return
-    val ready = update.installStatus() == InstallStatus.DOWNLOADED
-    if (!ready && (update.updateAvailability() != UpdateAvailability.UPDATE_AVAILABLE ||
-        !update.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE) ||
-        update.installStatus() in listOf(InstallStatus.PENDING, InstallStatus.DOWNLOADING, InstallStatus.INSTALLING))) return
+    val status = update.installStatus()
+    val ready = status == InstallStatus.DOWNLOADED
+    val inProgress = downloading || status.isUpdateInProgress()
+    if (!ready && !inProgress && (update.updateAvailability() != UpdateAvailability.UPDATE_AVAILABLE ||
+        !update.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE))) return
     val version = update.availableVersionCode()
     val remaining = prefs.getLong("until", 0) - now()
-    if (prefs.getInt("version", -1) == version && remaining in 1..DAY) {
+    if (!ready && !inProgress && prefs.getInt("version", -1) == version && remaining in 1..DAY) {
         LaunchedEffect(version, revision) {
             delay(remaining)
             revision++
@@ -95,6 +122,7 @@ internal fun UpdateBanner(
     }
     fun failed() {
         busy = false
+        downloading = false
         error = true
         revision++
     }
@@ -103,22 +131,30 @@ internal fun UpdateBanner(
             Text(stringResource(when {
                 error -> R.string.play_update_failed
                 ready -> R.string.play_update_ready
+                inProgress -> R.string.play_update_downloading
                 else -> R.string.play_update_available
             }), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-            TextButton(enabled = !busy, onClick = {
-                busy = true
-                error = false
-                if (ready) {
-                    manager.completeUpdate().addOnFailureListener { failed() }
-                } else {
-                    launchedVersion = version
-                    val options = AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build()
-                    if (!manager.startUpdateFlowForResult(update, launcher, options)) failed()
+            if (inProgress) {
+                CircularProgressIndicator(
+                    Modifier.padding(horizontal = 12.dp).size(20.dp),
+                    strokeWidth = 2.dp
+                )
+            } else {
+                TextButton(enabled = !busy, onClick = {
+                    busy = true
+                    error = false
+                    if (ready) {
+                        manager.completeUpdate().addOnFailureListener { failed() }
+                    } else {
+                        launchedVersion = version
+                        val options = AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build()
+                        if (!manager.startUpdateFlowForResult(update, launcher, options)) failed()
+                    }
+                }) {
+                    Text(stringResource(if (ready) R.string.play_update_restart else R.string.play_update_action))
                 }
-            }) {
-                Text(stringResource(if (ready) R.string.play_update_restart else R.string.play_update_action))
             }
-            IconButton(enabled = !busy, onClick = { postpone(version) }) {
+            IconButton(enabled = !busy && !inProgress, onClick = { postpone(version) }) {
                 Icon(Icons.Default.Close, stringResource(R.string.play_update_later))
             }
         }

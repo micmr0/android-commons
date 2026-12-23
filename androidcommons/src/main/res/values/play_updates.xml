@@ -5,4 +5,5 @@
     <string name="play_update_restart">Restart</string>
     <string name="play_update_later">Remind me in 24 hours</string>
     <string name="play_update_failed">Update failed. Try again.</string>
+    <string name="play_update_downloading">Downloading update…</string>
 </resources>

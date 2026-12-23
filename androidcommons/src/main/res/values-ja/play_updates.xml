@@ -5,4 +5,5 @@
     <string name="play_update_restart">再起動</string>
     <string name="play_update_later">24時間後に通知</string>
     <string name="play_update_failed">更新に失敗しました</string>
+    <string name="play_update_downloading">アップデートをダウンロード中…</string>
 </resources>

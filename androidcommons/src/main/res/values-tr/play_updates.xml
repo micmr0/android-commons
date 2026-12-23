@@ -5,4 +5,5 @@
     <string name="play_update_restart">Yeniden başlat</string>
     <string name="play_update_later">24 saat sonra hatırlat</string>
     <string name="play_update_failed">Güncelleme başarısız</string>
+    <string name="play_update_downloading">Güncelleme indiriliyor…</string>
 </resources>

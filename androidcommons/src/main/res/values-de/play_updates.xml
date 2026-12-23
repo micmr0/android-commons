@@ -5,4 +5,5 @@
     <string name="play_update_restart">Neu starten</string>
     <string name="play_update_later">In 24 Stunden erinnern</string>
     <string name="play_update_failed">Update fehlgeschlagen</string>
+    <string name="play_update_downloading">Update wird heruntergeladen…</string>
 </resources>

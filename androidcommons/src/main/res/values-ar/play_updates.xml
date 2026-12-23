@@ -5,4 +5,5 @@
     <string name="play_update_restart">إعادة التشغيل</string>
     <string name="play_update_later">ذكرني بعد 24 ساعة</string>
     <string name="play_update_failed">تعذر التحديث</string>
+    <string name="play_update_downloading">جارٍ تنزيل التحديث…</string>
 </resources>
