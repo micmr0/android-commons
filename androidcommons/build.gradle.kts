@@ -56,6 +56,7 @@ afterEvaluate {
 
 dependencies {
     implementation("com.google.android.play:app-update:2.1.0")
+    implementation("com.google.android.play:review-ktx:2.0.2")
     implementation("androidx.activity:activity-compose:1.13.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
     api(libs.androidx.core.ktx)
